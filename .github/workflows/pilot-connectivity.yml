@@ -1,0 +1,15 @@
+name: Pilot connectivity
+on:
+  push:
+    branches: [pilot/connectivity-v06]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check TLS and response status without credentials
+        run: |
+          for path in / /v1/chat/completions; do
+            curl --silent --show-error --head --max-time 12 --output /dev/null --write-out "$path HTTP %{http_code} type %{content_type}\n" "https://agi.tongji.edu.cn$path"
+          done
